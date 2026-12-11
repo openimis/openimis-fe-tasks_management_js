@@ -1,11 +1,22 @@
 import React from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import {
+  describe, expect, it, vi,
+} from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 import TaskPreviewCell from './TaskPreviewCell';
 
-const renderCell = (props) => render(
-  <TaskPreviewCell formatterIndex={2} setAdditionalData={vi.fn()} {...props} />,
+const renderCell = ({
+  formatter, itemData, incomingData, jsonExt, setAdditionalData = vi.fn(),
+}) => render(
+  <TaskPreviewCell
+    formatter={formatter}
+    formatterIndex={2}
+    itemData={itemData}
+    incomingData={incomingData}
+    jsonExt={jsonExt}
+    setAdditionalData={setAdditionalData}
+  />,
 );
 
 describe('TaskPreviewCell', () => {
