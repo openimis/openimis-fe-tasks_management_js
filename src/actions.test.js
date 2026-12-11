@@ -109,7 +109,7 @@ describe('tasks management actions', () => {
       ['updateTaskGroup', () => actions.updateTaskGroup(group, 'label'), ACTION_TYPE.UPDATE_TASK_GROUP],
       ['deleteTaskGroup', () => actions.deleteTaskGroup(group, 'label'), ACTION_TYPE.DELETE_TASK_GROUP],
       ['updateTask', () => actions.updateTask({ id: 'task-1' }, 'label'), ACTION_TYPE.UPDATE_TASK],
-      ['resolveTask', () => actions.resolveTask({ id: 'task-1' }, 'label'), ACTION_TYPE.RESOLVE_TASK],
+      ['resolveTask', () => actions.resolveTask({ id: 'task-1' }, 'label', { id: 'user-1' }, 'APPROVED'), ACTION_TYPE.RESOLVE_TASK],
       ['createTaskFlow', () => actions.createTaskFlow(flow, 'label'), ACTION_TYPE.CREATE_TASK_FLOW],
       ['updateTaskFlow', () => actions.updateTaskFlow(flow, 'label'), ACTION_TYPE.UPDATE_TASK_FLOW],
       ['replaceTaskFlow', () => actions.replaceTaskFlow(flow, 'label'), ACTION_TYPE.REPLACE_TASK_FLOW],
@@ -242,6 +242,16 @@ describe('tasks management actions', () => {
     it('sends no decision without both a user and a choice', () => {
       expect(input(actions.formatTaskResolveGQL(task, null, 'APPROVED'))).toBe('id: "task-1"');
       expect(input(actions.formatTaskResolveGQL(task, user, undefined))).toBe('id: "task-1"');
+    });
+
+    it('sends no mutation without both an outcome and a resolving user', () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      actions.resolveTask(task, 'label', user, '');
+      actions.resolveTask(task, 'label', user, null);
+      actions.resolveTask(task, 'label', null, 'APPROVED');
+
+      expect(core.graphql).not.toHaveBeenCalled();
     });
 
     it('is what resolveTask sends', () => {
